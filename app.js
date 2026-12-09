@@ -5,7 +5,7 @@ const services = [
   { id: "social", name: "Theegget's Social", host: "social.theegget.com", url: "https://social.theegget.com", description: "The TC social platform." },
   { id: "sites", name: "TC Sites", host: "sites.theegget.com", url: "https://sites.theegget.com", description: "TC website management." },
   { id: "dev", name: "TC Dev", host: "dev.theegget.com", url: "https://dev.theegget.com", description: "The TC developer site." },
-  { id: "eggsys", name: "EggSys", host: "eggsys.theegget.com", url: "https://eggsys.theegget.com", description: "The EggetSystem website." },
+  { id: "eggsys", name: "EggSys", host: "eggetsystem.com", url: "https://eggetsystem.com", description: "The EggetSystem website." },
   { id: "tc-api", name: "API for TC", host: "tc-api.theegget.com", url: "https://tc-api.theegget.com/status", description: "Theegget Creations API." },
   { id: "es-api", name: "API for EggetSystem", host: "es-api.theegget.com", url: "https://es-api.theegget.com/", description: "EggetSystem API." }
 ];
@@ -45,7 +45,7 @@ function createServiceCard(service) {
   updated.className = "updated-at";
   updated.id = service.id + "-updated";
   updated.textContent = "Waiting for first check…";
-  document.getElementById("services-list").append(updated);
+  card.append(updated);
 }
 
 function renderStatus(service, data) {
@@ -70,6 +70,7 @@ async function checkService(service) {
   }
 }
 
+document.getElementById("services-list").replaceChildren();
 services.forEach(createServiceCard);
 services.forEach(checkService);
 setInterval(() => services.forEach(checkService), 60000);
