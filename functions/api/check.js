@@ -1,5 +1,5 @@
 export async function onRequestGet() {
-  const url = "https://eggsys.theegget.com";
+  const url = "https://eggetsystem.com";
   const checkedAt = new Date().toISOString();
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 15000);
