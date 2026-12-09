@@ -5,7 +5,7 @@ const targets = {
   social: { url: "https://social.theegget.com", service: "Theegget's Social" },
   sites: { url: "https://sites.theegget.com", service: "TC Sites" },
   dev: { url: "https://dev.theegget.com", service: "TC Dev" },
-  eggsys: { url: "https://eggsys.theegget.com", service: "EggSys" },
+  eggsys: { url: "https://eggetsystem.com", service: "EggSys" },
   "tc-api": { url: "https://tc-api.theegget.com/status", service: "API for TC" },
   "es-api": { url: "https://es-api.theegget.com/", service: "API for EggetSystem" }
 };
