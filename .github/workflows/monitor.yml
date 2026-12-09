@@ -33,7 +33,7 @@ jobs:
               data = json.load(file)
 
           now = datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
-          url = "https://eggsys.theegget.com"
+          url = "https://eggetsystem.com"
           request = urllib.request.Request(
               url,
               headers={"User-Agent": "TCStatus-Monitor/1.0"},
