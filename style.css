@@ -77,3 +77,6 @@ footer{display:flex;justify-content:flex-start;margin-top:46px;padding-top:16px;
 #services-list .status-copy h2{font-size:14px;overflow-wrap:anywhere}
 #services-list .updated-at{font-size:10px}
 }
+
+/* Keep the primary service full width at every breakpoint. */
+#services-list .status-card:first-child{grid-column:1/-1}
