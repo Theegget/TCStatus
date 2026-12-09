@@ -6,8 +6,6 @@ const services = [
   { id: "sites", name: "TC Sites", host: "sites.theegget.com", url: "https://sites.theegget.com", description: "TC website management." },
   { id: "dev", name: "TC Dev", host: "dev.theegget.com", url: "https://dev.theegget.com", description: "The TC developer site." },
   { id: "eggsys", name: "EggSys", host: "eggetsystem.com", url: "https://eggetsystem.com", description: "The EggetSystem website." },
-  { id: "tc-api", name: "API for TC", host: "tc-api.theegget.com", url: "https://tc-api.theegget.com/status", description: "Theegget Creations API." },
-  { id: "es-api", name: "API for EggetSystem", host: "es-api.theegget.com", url: "https://es-api.theegget.com/", description: "EggetSystem API." }
 ];
 
 const statusUI = {
