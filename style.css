@@ -59,3 +59,13 @@ footer{display:flex;justify-content:flex-start;margin-top:46px;padding-top:16px;
 .status-pill.maintenance{border-color:#49375f;color:#c7a8ff}
 .status-card.is-maintenance{border-color:#49375f}
 @media(max-width:560px){.service-status-line{gap:8px}.service-link{font-size:11px}}
+/* Responsive service grid */
+.container,.topbar{max-width:1120px}
+#services-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+#services-list .status-card{display:flex;flex-direction:column;align-items:stretch;gap:16px;padding:18px;border:1px solid var(--line);border-radius:9px;background:var(--panel);min-width:0}
+#services-list .status-card.is-down{border-color:#552929}
+#services-list .status-card.is-maintenance{border-color:#49375f}
+#services-list .service-status-line{flex-wrap:wrap;justify-content:space-between;gap:10px}
+#services-list .updated-at{margin:0;padding-top:12px;border-top:1px solid var(--line);font-size:11px}
+@media(max-width:900px){#services-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){#services-list{grid-template-columns:1fr}}
