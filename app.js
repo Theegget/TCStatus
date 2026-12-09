@@ -14,6 +14,7 @@ const statusUI = {
   operational: { title: "Operational", description: "The service responded successfully.", symbol: "✓", pill: "Operational", className: "up" },
   degraded: { title: "Degraded", description: "The service responded with an unexpected result.", symbol: "!", pill: "Degraded", className: "down" },
   outage: { title: "Service unavailable", description: "The service did not respond successfully to the latest check.", symbol: "×", pill: "Outage", className: "down" },
+  unknown: { title: "Check failed", description: "Monitoring could not verify this service.", symbol: "?", pill: "Check failed", className: "pending" },
   pending: { title: "Checking…", description: "Checking the service now.", symbol: "…", pill: "Checking", className: "pending" },
   maintenance: { title: "Maintenance", description: "This service is currently under scheduled or server-wide maintenance.", symbol: "⚙", pill: "Maintenance", className: "maintenance" }
 };
@@ -59,14 +60,27 @@ function renderStatus(service, data) {
   document.getElementById(service.id + "-updated").textContent = data.checked_at ? "Last checked: " + formatDate(data.checked_at) : "Checking now…";
 }
 
+const checking = new Set();
 async function checkService(service) {
-  renderStatus(service, { status: "pending" });
+  if (checking.has(service.id)) return;
+  checking.add(service.id);
   try {
-    const response = await fetch("/api/check/" + service.id + "?t=" + Date.now(), { cache: "no-store" });
-    if (!response.ok) throw new Error("Status endpoint returned HTTP " + response.status);
-    renderStatus(service, await response.json());
-  } catch {
-    renderStatus(service, { status: "outage", checked_at: new Date().toISOString() });
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        const response = await fetch("/api/check/" + service.id + "?t=" + Date.now(), { cache: "no-store" });
+        if (!response.ok) throw new Error("Status endpoint returned HTTP " + response.status);
+        const data = await response.json();
+        if (data.service !== service.name || !["operational", "outage", "degraded"].includes(data.status)) throw new Error("Invalid monitor response");
+        renderStatus(service, data);
+        return;
+      } catch (error) {
+        if (attempt === 0) await new Promise(resolve => setTimeout(resolve, 1200));
+      }
+    }
+    renderStatus(service, { status: "unknown" });
+    document.getElementById(service.id + "-updated").textContent = "Monitoring request failed; retrying on next refresh.";
+  } finally {
+    checking.delete(service.id);
   }
 }
 
