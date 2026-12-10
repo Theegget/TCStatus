@@ -1,9 +1,9 @@
 {
   "service": "EggSys website",
-  "url": "https://eggsys.theegget.com",
-  "status": "outage",
-  "last_checked": "2026-12-01T17:31:52Z",
-  "last_change": "2026-12-01T17:31:52Z",
+  "url": "https://eggetsystem.com",
+  "status": "operational",
+  "last_checked": "2026-12-10T01:27:03Z",
+  "last_change": "2026-12-10T01:27:03Z",
   "incidents": [
     {
       "time": "2026-11-16T21:14:00Z",
@@ -22,7 +22,13 @@
       "status": "outage",
       "title": "EggSys website outage",
       "message": "The monitor could not get a successful response from the website."
+    },
+    {
+      "time": "2026-12-10T01:27:03Z",
+      "status": "operational",
+      "title": "EggSys website recovered",
+      "message": "The website is responding successfully again."
     }
   ],
-  "http_status": null
+  "http_status": 200
 }
