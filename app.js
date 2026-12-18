@@ -1,10 +1,10 @@
 const services = [
-  { id: "homepage", name: "TC Homepage", host: "theegget.com", url: "https://theegget.com", description: "The main Theegget Creations landing page." },
-  { id: "creations", name: "Creations", host: "creations.theegget.com", url: "https://creations.theegget.com", description: "The Theegget Creations hub." },
+  { id: "homepage", name: "TC Homepage", host: "theegget.net", url: "https://theegget.net", description: "The main Theegget Creations landing page." },
+  { id: "creations", name: "Creations", host: "creations.theegget.net", url: "https://creations.theegget.net", description: "The Theegget Creations hub." },
   { id: "accounts", name: "TC Accounts", host: "accounts.theegget.net", url: "https://accounts.theegget.net", description: "TC account and sign-in services." },
-  { id: "social", name: "Theegget's Social", host: "social.theegget.com", url: "https://social.theegget.com", description: "The TC social platform." },
-  { id: "sites", name: "TC Sites", host: "sites.theegget.com", url: "https://sites.theegget.com", description: "TC website management." },
-  { id: "dev", name: "TC Dev", host: "dev.theegget.com", url: "https://dev.theegget.com", description: "The TC developer site." },
+  { id: "social", name: "Theegget's Social", host: "social.theegget.net", url: "https://social.theegget.net", description: "The TC social platform." },
+  { id: "sites", name: "TC Sites", host: "sites.theegget.net", url: "https://sites.theegget.net", description: "TC website management." },
+  { id: "dev", name: "TC Dev", host: "dev.theegget.net", url: "https://dev.theegget.net", description: "The TC developer site." },
   { id: "eggsys", name: "EggSys", host: "eggetsystem.com", url: "https://eggetsystem.com", description: "The EggetSystem website." },
 ];
 
