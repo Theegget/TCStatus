@@ -80,3 +80,7 @@ footer{display:flex;justify-content:flex-start;margin-top:46px;padding-top:16px;
 
 /* Keep the primary service full width at every breakpoint. */
 #services-list .status-card:first-child{grid-column:1/-1}
+
+.home-button { background: black; color: white; border: 1px solid white; border-radius: 0; padding: 10px; }
+.home-button:hover { background: gray; color: white; }
+#services-list .status-card { border-radius: 0; background: black; }
